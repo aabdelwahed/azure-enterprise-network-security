@@ -1,0 +1,3 @@
+AZFWDnsQuery
+| where TimeGenerated > ago(24h)
+| take 100

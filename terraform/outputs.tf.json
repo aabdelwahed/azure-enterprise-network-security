@@ -1,0 +1,31 @@
+{
+  "output": {
+    "resource_group": {
+      "value": "${azurerm_resource_group.lab.name}"
+    },
+    "firewall_public_ip": {
+      "value": "${azurerm_public_ip.firewall.ip_address}"
+    },
+    "firewall_private_ip": {
+      "value": "${azurerm_firewall.hub.ip_configuration[0].private_ip_address}"
+    },
+    "bastion_name": {
+      "value": "${azurerm_bastion_host.hub.name}"
+    },
+    "vm_ids": {
+      "value": "${{ for k, v in azurerm_linux_virtual_machine.workload : k => v.id }}"
+    },
+    "nic_names": {
+      "value": "${{ for k, v in azurerm_network_interface.workload : k => v.name }}"
+    },
+    "private_ips": {
+      "value": "${{ for k, v in local.workloads : k => v.ip }}"
+    },
+    "workspace_id": {
+      "value": "${azurerm_log_analytics_workspace.hub.workspace_id}"
+    },
+    "dnat_enabled": {
+      "value": "${var.enable_dnat}"
+    }
+  }
+}

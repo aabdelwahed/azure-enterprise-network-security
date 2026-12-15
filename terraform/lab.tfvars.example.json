@@ -1,0 +1,11 @@
+{
+  "subscription_id": "00000000-0000-0000-0000-000000000000",
+  "location": "eastus",
+  "prefix": "ens-lab",
+  "ssh_public_key_path": "~/.ssh/ens-lab.pub",
+  "vm_size": "Standard_B2s",
+  "enable_dnat": false,
+  "dnat_source_cidrs": [],
+  "zones": [],
+  "idps_mode": "Alert"
+}

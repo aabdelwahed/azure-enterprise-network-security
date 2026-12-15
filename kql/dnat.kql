@@ -1,0 +1,4 @@
+AZFWNatRule
+| where TimeGenerated > ago(24h)
+| project TimeGenerated, SourceIp, DestinationIp, DestinationPort, TranslatedIp, TranslatedPort, Rule
+| order by TimeGenerated desc

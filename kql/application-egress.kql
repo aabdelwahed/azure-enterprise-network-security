@@ -1,0 +1,4 @@
+AZFWApplicationRule
+| where TimeGenerated > ago(24h)
+| summarize Events=count() by SourceIp, Fqdn, Action, Rule
+| order by Events desc

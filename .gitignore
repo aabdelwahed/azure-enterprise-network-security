@@ -1,0 +1,17 @@
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.auto.tfvars*
+*.tfplan.json
+*.pem
+*.key
+*.pub
+.env
+*.pdf
+reports/
+evidence/live/
+crash.log
+__pycache__/

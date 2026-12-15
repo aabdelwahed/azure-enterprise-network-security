@@ -1,0 +1,57 @@
+{
+  "resource": {
+    "azurerm_network_interface": {
+      "workload": {
+        "name": "${var.prefix}-${each.key}-nic",
+        "resource_group_name": "${azurerm_resource_group.lab.name}",
+        "location": "${var.location}",
+        "tags": "${local.tags}",
+        "for_each": "${local.workloads}",
+        "ip_configuration": {
+          "name": "private",
+          "subnet_id": "${azurerm_subnet.workload[each.value.subnet].id}",
+          "private_ip_address_allocation": "Static",
+          "private_ip_address": "${each.value.ip}"
+        }
+      }
+    },
+    "azurerm_linux_virtual_machine": {
+      "workload": {
+        "name": "${var.prefix}-${each.key}",
+        "resource_group_name": "${azurerm_resource_group.lab.name}",
+        "location": "${var.location}",
+        "tags": "${local.tags}",
+        "for_each": "${local.workloads}",
+        "size": "${var.vm_size}",
+        "admin_username": "labadmin",
+        "disable_password_authentication": true,
+        "network_interface_ids": [
+          "${azurerm_network_interface.workload[each.key].id}"
+        ],
+        "admin_ssh_key": {
+          "username": "labadmin",
+          "public_key": "${trimspace(file(pathexpand(var.ssh_public_key_path)))}"
+        },
+        "os_disk": {
+          "caching": "ReadWrite",
+          "storage_account_type": "StandardSSD_LRS"
+        },
+        "source_image_reference": {
+          "publisher": "Canonical",
+          "offer": "ubuntu-24_04-lts",
+          "sku": "server",
+          "version": "latest"
+        },
+        "boot_diagnostics": {},
+        "depends_on": [
+          "azurerm_virtual_network_peering.hub_to_spoke",
+          "azurerm_virtual_network_peering.spoke_to_hub",
+          "azurerm_subnet_route_table_association.workload",
+          "azurerm_subnet_network_security_group_association.workload",
+          "azurerm_firewall_policy_rule_collection_group.egress",
+          "azurerm_firewall_policy_rule_collection_group.segmentation"
+        ]
+      }
+    }
+  }
+}
